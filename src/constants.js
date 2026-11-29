@@ -261,7 +261,7 @@ export const projects = [
     tags: ["MERN Stack", "REST APIs", "Admin Dashboard", "Booking System", "Auth"],
     github: {
       frontend: "https://github.com/Sakshi123-tech/car_rentel_frontend_code",
-      backend: "https://github.com/Sakshi123-tech?tab=repositories",
+      backend: "https://github.com/Sakshi123-tech/car_rentel_backend_code",
     },
     webapp: "https://carrentel-7fto.onrender.com/",
     impact: "Full-stack booking system with conflict-free reservation and admin controls",

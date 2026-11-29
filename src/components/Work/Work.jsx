@@ -49,13 +49,29 @@ const Work = () => {
                 <img src={proj.image} alt={proj.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 gap-3">
-                  {proj.github && (
-                    <a href={typeof proj.github === 'string' ? proj.github : proj.github.frontend}
+                  {proj.github && typeof proj.github === 'string' && (
+                    <a href={proj.github}
                       target="_blank" rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
                       className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-white/30 transition-all">
                       <FaGithub size={12} /> Code
                     </a>
+                  )}
+                  {proj.github && typeof proj.github === 'object' && (
+                    <>
+                      <a href={proj.github.frontend}
+                        target="_blank" rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-white/30 transition-all">
+                        <FaGithub size={12} /> Frontend
+                      </a>
+                      <a href={proj.github.backend}
+                        target="_blank" rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-white/30 transition-all">
+                        <FaGithub size={12} /> Backend
+                      </a>
+                    </>
                   )}
                   {proj.webapp && (
                     <a href={proj.webapp} target="_blank" rel="noopener noreferrer"
@@ -142,7 +158,7 @@ const Work = () => {
                         <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary flex justify-center text-sm py-2">Live Demo</a>
                       )}
                       {selected.github && (
-                        <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2"/> GitHub</a>
+                        <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2" /> GitHub</a>
                       )}
                       {selected.documentation && (
                         <a href={selected.documentation} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center text-sm py-2 text-center leading-tight">Tech Docs</a>
@@ -255,7 +271,7 @@ const Work = () => {
                           </div>
                         )}
                       </div>
-                      
+
                       <div className="mt-8 flex justify-center pb-4">
                         <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary py-3 px-8 text-sm shadow-xl shadow-purple-500/20">
                           Launch Production App
@@ -273,12 +289,26 @@ const Work = () => {
                       ))}
                     </div>
                     <div className="flex gap-3">
-                      {selected.github && (
-                        <a href={typeof selected.github === 'string' ? selected.github : selected.github.frontend}
+                      {selected.github && typeof selected.github === 'string' && (
+                        <a href={selected.github}
                           target="_blank" rel="noopener noreferrer"
                           className="btn-outline flex-1 justify-center text-sm py-2.5">
                           <FaGithub size={14} /> View Code
                         </a>
+                      )}
+                      {selected.github && typeof selected.github === 'object' && (
+                        <>
+                          <a href={selected.github.frontend}
+                            target="_blank" rel="noopener noreferrer"
+                            className="btn-outline flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
+                            <FaGithub size={14} /> Frontend
+                          </a>
+                          <a href={selected.github.backend}
+                            target="_blank" rel="noopener noreferrer"
+                            className="btn-outline flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
+                            <FaGithub size={14} /> Backend
+                          </a>
+                        </>
                       )}
                       {selected.webapp && (
                         <a href={selected.webapp} target="_blank" rel="noopener noreferrer"
