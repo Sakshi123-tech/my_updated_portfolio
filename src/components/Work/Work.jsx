@@ -48,6 +48,12 @@ const Work = () => {
               <div className="relative h-48 overflow-hidden">
                 <img src={proj.image} alt={proj.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                {proj.status && (
+                  <span className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50/95 text-amber-700 border border-amber-200 backdrop-blur-sm shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                    {proj.status}
+                  </span>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 gap-3">
                   {proj.github && typeof proj.github === 'string' && (
                     <a href={proj.github}
@@ -79,6 +85,11 @@ const Work = () => {
                       className="flex items-center gap-1.5 bg-purple-600/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-purple-700/80 transition-all">
                       <FaExternalLinkAlt size={10} /> Live
                     </a>
+                  )}
+                  {!proj.github && !proj.webapp && (
+                    <span className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+                      View Details →
+                    </span>
                   )}
                 </div>
               </div>
@@ -132,13 +143,27 @@ const Work = () => {
               <div className="relative h-52 overflow-hidden">
                 <img src={selected.image} alt={selected.title} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                {selected.status && (
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50/95 text-amber-700 border border-amber-200 backdrop-blur-sm shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                    {selected.status}
+                  </span>
+                )}
                 <button onClick={() => setSelected(null)}
                   className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white/40 transition-all text-lg font-bold">
                   ×
                 </button>
               </div>
               <div className="p-7">
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{selected.title}</h3>
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <h3 className="text-2xl font-bold text-gray-900">{selected.title}</h3>
+                  {selected.status && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                      {selected.status}
+                    </span>
+                  )}
+                </div>
                 {selected.impact && (
                   <p className="text-sm text-purple-700 font-medium bg-purple-50 px-4 py-2 rounded-xl border border-purple-100 mb-4">
                     💡 {selected.impact}
@@ -153,22 +178,53 @@ const Work = () => {
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                      {selected.webapp && (
-                        <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary flex justify-center text-sm py-2">Live Demo</a>
-                      )}
-                      {selected.github && (
-                        <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2" /> GitHub</a>
-                      )}
-                      {selected.documentation && (
-                        <a href={selected.documentation} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center text-sm py-2 text-center leading-tight">Tech Docs</a>
-                      )}
-                      {selected.demoVideo && (
-                        <a href={selected.demoVideo} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center text-sm py-2">Watch Demo</a>
-                      )}
-                    </div>
+                    {(selected.webapp || selected.github || selected.documentation || selected.demoVideo) && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                        {selected.webapp && (
+                          <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary flex justify-center text-sm py-2">Live Demo</a>
+                        )}
+                        {selected.github && typeof selected.github === 'string' && (
+                          <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2" /> GitHub</a>
+                        )}
+                        {selected.github && typeof selected.github === 'object' && (
+                          <>
+                            <a href={selected.github.frontend} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2" /> Frontend</a>
+                            <a href={selected.github.backend} target="_blank" rel="noopener noreferrer" className="btn-outline flex justify-center text-sm py-2"><FaGithub size={14} className="mr-2" /> Backend</a>
+                          </>
+                        )}
+                        {selected.documentation && (
+                          <a href={selected.documentation} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center text-sm py-2 text-center leading-tight">Tech Docs</a>
+                        )}
+                        {selected.demoVideo && (
+                          <a href={selected.demoVideo} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center text-sm py-2">Watch Demo</a>
+                        )}
+                      </div>
+                    )}
 
                     <div className="space-y-8 text-sm text-gray-700">
+                      {selected.portals && (
+                        <div>
+                          <h4 className="text-lg font-bold text-gray-900 mb-3 border-b pb-2">Multi-Portal Platform Breakdown</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {selected.portals.map((portal, i) => (
+                              <div key={i} className="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col gap-1.5">
+                                <div className="flex items-center justify-between gap-2 flex-wrap">
+                                  <span className="font-semibold text-purple-700">{portal.name}</span>
+                                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                                    portal.status === 'Implemented'
+                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                                  }`}>
+                                    {portal.status}
+                                  </span>
+                                </div>
+                                <span className="text-[11px] font-medium text-indigo-600">{portal.user}</span>
+                                <span className="text-gray-600 leading-relaxed text-xs">{portal.desc}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                       <div>
                         <h4 className="text-lg font-bold text-gray-900 mb-3 border-b pb-2">Key Features</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -255,28 +311,39 @@ const Work = () => {
                         </div>
                       )}
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-gray-200">
-                        {selected.documentationSectionLink && (
-                          <div className="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100 flex flex-col h-full">
-                            <h5 className="font-bold text-indigo-900 mb-2">Technical Documentation</h5>
-                            <p className="text-xs text-indigo-700/80 mb-4 leading-relaxed flex-grow">Detailed engineering documentation covering the system's High Level Design, Low Level Design, database architecture, API documentation, authentication and authorization flows, security architecture, real-time communication, deployment architecture, testing strategy, and scalability considerations.</p>
-                            <a href={selected.documentationSectionLink} target="_blank" rel="noopener noreferrer" className="btn-primary text-xs py-2 px-4 self-start">View Technical Documentation</a>
-                          </div>
-                        )}
-                        {selected.demoVideo && (
-                          <div className="bg-purple-50/50 p-5 rounded-xl border border-purple-100 flex flex-col h-full">
-                            <h5 className="font-bold text-purple-900 mb-2">Product Walkthrough</h5>
-                            <p className="text-xs text-purple-700/80 mb-4 leading-relaxed flex-grow">Detailed walkthrough of the deployed application covering authentication, role-based access, employee management, onboarding, face registration, kiosk management, attendance workflows, dashboards, reporting, real-time updates, security architecture, and deployment.</p>
-                            <a href={selected.demoVideo} target="_blank" rel="noopener noreferrer" className="btn-outline text-xs py-2 px-4 self-start bg-white hover:bg-purple-50">Watch Full Demo</a>
-                          </div>
-                        )}
-                      </div>
+                      {(selected.documentationSectionLink || selected.demoVideo) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-gray-200">
+                          {selected.documentationSectionLink && (
+                            <div className="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100 flex flex-col h-full">
+                              <h5 className="font-bold text-indigo-900 mb-2">Technical Documentation</h5>
+                              <p className="text-xs text-indigo-700/80 mb-4 leading-relaxed flex-grow">Detailed engineering documentation covering the system's High Level Design, Low Level Design, database architecture, API documentation, authentication and authorization flows, security architecture, real-time communication, deployment architecture, testing strategy, and scalability considerations.</p>
+                              <a href={selected.documentationSectionLink} target="_blank" rel="noopener noreferrer" className="btn-primary text-xs py-2 px-4 self-start">View Technical Documentation</a>
+                            </div>
+                          )}
+                          {selected.demoVideo && (
+                            <div className="bg-purple-50/50 p-5 rounded-xl border border-purple-100 flex flex-col h-full">
+                              <h5 className="font-bold text-purple-900 mb-2">Product Walkthrough</h5>
+                              <p className="text-xs text-purple-700/80 mb-4 leading-relaxed flex-grow">Detailed walkthrough of the deployed application covering authentication, role-based access, employee management, onboarding, face registration, kiosk management, attendance workflows, dashboards, reporting, real-time updates, security architecture, and deployment.</p>
+                              <a href={selected.demoVideo} target="_blank" rel="noopener noreferrer" className="btn-outline text-xs py-2 px-4 self-start bg-white hover:bg-purple-50">Watch Full Demo</a>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
-                      <div className="mt-8 flex justify-center pb-4">
-                        <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary py-3 px-8 text-sm shadow-xl shadow-purple-500/20">
-                          Launch Production App
-                        </a>
-                      </div>
+                      {selected.webapp ? (
+                        <div className="mt-8 flex justify-center pb-4">
+                          <a href={selected.webapp} target="_blank" rel="noopener noreferrer" className="btn-primary py-3 px-8 text-sm shadow-xl shadow-purple-500/20">
+                            Launch Production App
+                          </a>
+                        </div>
+                      ) : selected.status ? (
+                        <div className="mt-8 flex justify-center pb-4">
+                          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                            Currently {selected.status} — Customer &amp; Field Team Portals in Active Development
+                          </span>
+                        </div>
+                      ) : null}
                     </div>
                   </>
                 ) : (

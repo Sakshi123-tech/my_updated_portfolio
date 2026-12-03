@@ -39,6 +39,7 @@ import ecommercewebsite from './assets/work_logo/ecommercewebsite.jpg';
 import ImageSearchwebsite from './assets/work_logo/searchimage.png';
 import carrentel from "./assets/work_logo/car rentel.png";
 import aiAttendance from './assets/work_logo/AI-attendace.png';
+import fieldopsImg from './assets/work_logo/fieldops.jpg';
 
 
 export const SkillsInfo = [
@@ -237,6 +238,127 @@ export const projects = [
       database: "MongoDB Atlas",
       development: "Docker / Docker Compose"
     }
+  },
+  {
+    id: 'fieldops',
+    title: "FieldOps – Multi-Company Field Operations, SOP & Real-Time Collaboration Platform",
+    status: "In Progress",
+    description:
+      "Multi-company field service platform connecting customers, company operations admins, and on-site technicians from machine repair request submission to resolution. Replaces scattered coordination with a unified multi-tenant workflow featuring Super Admin & Company Admin portals, live technician presence, Leaflet map dispatch, and planned real-time SOP, chat, video, and multimedia proof collaboration.",
+    image: fieldopsImg,
+    tags: [
+      "React.js",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Radix UI",
+      "Leaflet Maps",
+      "REST APIs",
+      "JWT",
+      "Socket.IO (Planned)",
+      "WebRTC (Planned)",
+    ],
+    impact: "In Progress • Multi-Tenant Platform (2 of 4 Portals Implemented)",
+    detailed: true,
+    portals: [
+      {
+        name: "1. Super Admin Portal",
+        status: "Implemented",
+        user: "Platform Owner (SUPER_ADMIN)",
+        desc: "Onboards new companies, auto-provisions Company Admin accounts, enables/suspends companies, resets admin passwords, and monitors system-wide Audit Logs.",
+      },
+      {
+        name: "2. Company Admin Portal",
+        status: "Implemented",
+        user: "Operations / Company Manager (COMPANY_ADMIN)",
+        desc: "Creates and manages company team members (Supervisor, Technician, Remote Expert), monitors live Online / Offline status, accepts Customer Requests, assigns members on the map (Task Assignment), and tracks work in the Work Directory & Live Stream.",
+      },
+      {
+        name: "3. Field Team Member Portal",
+        status: "Planned",
+        user: "Field Technicians, Supervisors, Remote Experts",
+        desc: "Mobile & tablet web app to receive instant job alerts with map navigation and ETA, access SOP Guidelines, collaborate via Chat, Video Call & Live Stream when stuck on-site, and submit photo, video, audio, and remark proof after fixing.",
+      },
+      {
+        name: "4. Customer Portal",
+        status: "Planned",
+        user: "Client / Machine Owner (CUSTOMER)",
+        desc: "Submits machine/service requests with issue details and location, tracks request status (Pending → In Progress → Completed), and receives notifications upon assignment and resolution.",
+      },
+    ],
+    keyFeatures: [
+      {
+        title: "Multi-Portal System Architecture",
+        desc: "Implemented Super Admin and Company Admin portals using React.js, Node.js, Express.js, and MongoDB, designed to connect with Customer and Field Team Member portals for machine repair dispatch.",
+      },
+      {
+        title: "Security, RBAC & Multi-Tenant Isolation",
+        desc: "Implemented JWT login, first-time password setup, role-based permissions, Audit Logs, and strict company-level data separation so each company securely manages only its own users and operations.",
+      },
+      {
+        title: "Live Tracking & Map Dispatch Workflow",
+        desc: "Implemented real-time Online / Offline user presence, reusable search/filter/pagination components, and Leaflet maps to review Customer Requests, assign technicians, and track active tasks in the Work Directory.",
+      },
+      {
+        title: "Remote Collaboration & Post-Fix Proof (Planned)",
+        desc: "Designed real-time team chat, video calling, and live streaming via Socket.IO & WebRTC so on-site technicians can follow SOPs with remote expert guidance and submit photo, video, audio, and remark proof.",
+      },
+    ],
+    architecture: {
+      flow: [
+        "React.js + shadcn/Radix UI",
+        "Leaflet Maps",
+        "Express.js REST API",
+        "JWT & Multi-Tenant RBAC Middleware",
+        "Controllers & Services",
+        "MongoDB",
+      ],
+      supporting: [
+        "Audit Logs",
+        "Live Presence Tracking",
+        "Socket.IO (Planned)",
+        "WebRTC Video & Stream (Planned)",
+      ],
+    },
+    security: [
+      "JWT Authentication",
+      "First-Time Password Setup",
+      "Role-Based Permissions (RBAC)",
+      "Multi-Tenant Company Isolation",
+      "System-Wide Audit Logs",
+      "Company Enable / Suspend Controls",
+      "Admin Password Reset",
+    ],
+    highlights: [
+      "Implemented: Multi-tenant backend with strict company-level data isolation across Super Admin and Company Admin portals.",
+      "Implemented: Company onboarding, auto-provisioned Company Admin accounts, company suspension, and password resets.",
+      "Implemented: Live Online / Offline team member presence monitoring and Work Directory tracking.",
+      "Implemented: Interactive Leaflet map dispatch for reviewing Customer Requests and assigning field technicians.",
+      "Implemented: Reusable search, filter, and pagination UI components with Tailwind CSS and shadcn/Radix UI.",
+      "In Progress / Planned: Dedicated Customer Portal and Field Team Member mobile/tablet web portal.",
+      "In Progress / Planned: Socket.IO & WebRTC live chat, video calling, live streaming, SOP checklists, and multimedia proof uploads.",
+    ],
+    challenges: [
+      {
+        title: "Slow Coordination",
+        desc: "Replaces scattered customer calls and messages with one unified, tracked request-to-resolution workflow.",
+      },
+      {
+        title: "No Visibility on Field Staff",
+        desc: "Gives managers real-time Online / Offline presence and Leaflet map locations to dispatch nearby, available technicians.",
+      },
+      {
+        title: "Hard-to-Follow SOPs & Lack of Remote Help",
+        desc: "Designed to deliver on-site SOP guidelines alongside supervisor chat and live WebRTC video assistance from remote experts.",
+      },
+      {
+        title: "Missing Proof & Accountability",
+        desc: "Pairs system-wide Audit Logs with structured post-fix photo, video, audio, and resolution remark verification.",
+      },
+    ],
   },
   {
     id: 0,
