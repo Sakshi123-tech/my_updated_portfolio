@@ -35,7 +35,6 @@ import insta from './assets/work_logo/instagram.jpg';
 import recipe from './assets/work_logo/RecipeApp.png';
 import expensetracker from './assets/work_logo/ExpenseTracker.jpg';
 import valentine from './assets/work_logo/valentine.png';
-import ecommercewebsite from './assets/work_logo/ecommercewebsite.jpg';
 import ImageSearchwebsite from './assets/work_logo/searchimage.png';
 import carrentel from "./assets/work_logo/car rentel.png";
 import aiAttendance from './assets/work_logo/AI-attendace.png';
@@ -409,17 +408,6 @@ export const projects = [
     github: "https://github.com/Sakshi123-tech?tab=repositories",
     webapp: "https://imagsearch.netlify.app/",
     impact: "High-resolution media search engine with real-time API queries and responsive grid",
-  },
-  {
-    id: 6,
-    title: "E-Commerce Platform",
-    description:
-      "Engineered a dynamic e-commerce platform with product catalog management, cart system, and checkout flow. Built reusable React component architecture with Redux for global state management. Implemented API integration for product data, filter/search functionality, and order management workflow.",
-    image: ecommercewebsite,
-    tags: ["React.js", "Redux", "REST APIs", "Cart Management", "State Architecture"],
-    github: "https://github.com/Sakshi123-tech/Ecommerceusingreact",
-    webapp: "https://dazzling-shortbread-3d3f4d.netlify.app/",
-    impact: "Scalable e-commerce UI with Redux state management and API integration",
   },
 ];
 
