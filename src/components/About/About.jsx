@@ -61,7 +61,7 @@ const DirectionalShineImage = ({ src, alt }) => {
       onMouseLeave={handleMouseLeave}
       className="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-2xl animate-pulse-glow cursor-pointer"
     >
-      <img src={src} alt={alt} className="w-full h-full object-cover" />
+      <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
 
       {/* Directional shine overlay */}
       <motion.div
